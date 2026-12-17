@@ -1,0 +1,251 @@
+<section id="gallery" class="border-b border-stone-200/80 bg-[#FAF9F7] py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="accent-rule inline-block h-1 w-7 rounded-full bg-gradient-to-r from-[#B93815] to-[#1C9FB2]"></span>
+        <p class="text-xs font-semibold tracking-wider text-[#0E7484] uppercase">
+          Original Facility Photography &amp; Replaceable Media Slots
+        </p>
+      </div>
+      <h2 class="font-display mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        PHOTO &amp; VIDEO GALLERY
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Explore authentic photographs across our training zones, imported machines, Zumba studio, Yoga sessions, lockers, BCA station, and community events. Categories awaiting fresh photography show clearly labelled upload slots.
+      </p>
+    </div>
+
+    <!-- Category Filter Controls: horizontal swipe strip on mobile, wrapped grid on tablet/desktop -->
+    <div
+      class="no-scrollbar mt-7 flex w-full max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:pb-0"
+      role="tablist"
+      aria-label="Filter gallery by category"
+    >
+      @for (cat of categories; track cat) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeCategory() === cat"
+          (click)="selectCategory(cat)"
+          [class]="activeCategory() === cat
+            ? 'min-h-[40px] shrink-0 whitespace-nowrap rounded-lg bg-[#B93815] px-3.5 py-2 text-xs font-semibold text-white transition-colors'
+            : 'min-h-[40px] shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50'"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <!-- Photo Grid -->
+    <div class="mt-7 grid gap-5 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3">
+      @for (item of filteredItems(); track item.id) {
+        <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          @if (!item.isPlaceholder && item.image) {
+            <button
+              type="button"
+              (click)="openLightbox(item)"
+              class="block w-full text-left"
+              [attr.aria-label]="'Open ' + item.title + ' in lightbox'"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                <img
+                  [src]="item.image"
+                  [alt]="item.alt"
+                  loading="lazy"
+                  [class]="'h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ' + (item.rotateClass ?? '')"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="absolute right-3 bottom-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/90 text-slate-800 shadow-xs backdrop-blur-xs">
+                  <mat-icon class="!text-[18px] !leading-[18px]">zoom_in</mat-icon>
+                </span>
+              </div>
+            </button>
+          } @else {
+            <div class="flex aspect-[4/3] flex-col items-center justify-center border-b border-slate-200 bg-slate-100 p-6 text-center">
+              <mat-icon class="!text-[36px] text-slate-400">add_photo_alternate</mat-icon>
+              <p class="mt-2 text-xs font-semibold text-slate-700">Replaceable Photo Slot</p>
+              <p class="mt-1 text-xs text-slate-500">{{ item.placeholderNote }}</p>
+            </div>
+          }
+
+          <div class="p-4">
+            <p class="text-xs font-semibold text-[#0E7484]">{{ item.category }}</p>
+            <h3 class="font-display mt-1 text-lg font-bold text-slate-900">{{ item.title }}</h3>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Video Gallery -->
+    <div id="video-gallery" class="mt-14 border-t border-slate-200 pt-12 sm:mt-16 sm:pt-14">
+      <div>
+        <p class="text-xs font-semibold tracking-wider text-[#B93815] uppercase">
+          Video Tours &amp; Member Feedback
+        </p>
+        <h3 class="font-display mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          VIDEO GALLERY
+        </h3>
+      </div>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @for (vid of videos; track vid.id) {
+          <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div>
+              <button
+                type="button"
+                (click)="openVideoModal(vid)"
+                class="group relative block aspect-video w-full overflow-hidden bg-slate-900 text-left"
+                [attr.aria-label]="'Open ' + vid.title"
+              >
+                @if (vid.posterImage) {
+                  <img
+                    [src]="vid.posterImage"
+                    [alt]="vid.title"
+                    class="h-full w-full object-cover opacity-80 transition-transform duration-300 group-hover:scale-105"
+                    referrerpolicy="no-referrer"
+                  />
+                }
+                <div class="absolute inset-0 flex items-center justify-center bg-slate-900/35">
+                  <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[#B93815] shadow-md transition-transform group-hover:scale-110">
+                    <mat-icon class="!text-[30px] !leading-[30px]">play_arrow</mat-icon>
+                  </span>
+                </div>
+              </button>
+
+              <div class="p-5">
+                <p class="text-xs font-semibold text-[#0E7484]">{{ vid.type }}</p>
+                <h4 class="font-display mt-1 text-xl font-bold text-slate-900">{{ vid.title }}</h4>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ vid.description }}</p>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
+              {{ vid.videoUrl ? 'Ready for playback' : (vid.permissionNote || 'Replaceable video slot — upload MP4 or embed URL') }}
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  @if (lightboxItem(); as activeImg) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gallery Image Preview"
+      (keydown.escape)="closeLightbox()"
+    >
+      <button
+        type="button"
+        (click)="closeLightbox()"
+        aria-label="Close lightbox backdrop"
+        class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs"
+      ></button>
+      <div class="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-[#0E7484]">{{ activeImg.category }}</p>
+            <h3 class="truncate font-display text-lg font-bold text-slate-900 sm:text-xl">{{ activeImg.title }}</h3>
+          </div>
+          <button
+            type="button"
+            (click)="closeLightbox()"
+            class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100"
+            aria-label="Close lightbox"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="relative flex max-h-[68vh] items-center justify-center bg-slate-900 p-2 sm:max-h-[72vh]">
+          <img
+            [src]="activeImg.image"
+            [alt]="activeImg.alt"
+            [class]="'max-h-[64vh] w-auto object-contain sm:max-h-[68vh] ' + (activeImg.rotateClass ?? '')"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+
+        <div class="flex items-center justify-between border-t border-slate-200 px-4 py-3">
+          <button
+            type="button"
+            (click)="navigateLightbox(-1)"
+            class="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+          >
+            <mat-icon class="!text-[16px] !leading-[16px]">chevron_left</mat-icon>
+            <span>Previous</span>
+          </button>
+          <button
+            type="button"
+            (click)="navigateLightbox(1)"
+            class="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+          >
+            <span>Next</span>
+            <mat-icon class="!text-[16px] !leading-[16px]">chevron_right</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Video Slot Modal -->
+  @if (activeVideoModal(); as vidModal) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video Player"
+      (keydown.escape)="closeVideoModal()"
+    >
+      <button
+        type="button"
+        (click)="closeVideoModal()"
+        aria-label="Close video modal backdrop"
+        class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs"
+      ></button>
+      <div class="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl bg-white p-6 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3">
+          <div>
+            <p class="text-xs font-semibold text-[#0E7484]">{{ vidModal.type }}</p>
+            <h3 class="font-display text-2xl font-bold text-slate-900">{{ vidModal.title }}</h3>
+          </div>
+          <button
+            type="button"
+            (click)="closeVideoModal()"
+            class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100"
+            aria-label="Close video modal"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        @if (vidModal.videoUrl) {
+          <video controls class="mt-4 aspect-video w-full rounded-xl bg-black">
+            <source [src]="vidModal.videoUrl" type="video/mp4" />
+          </video>
+        } @else {
+          <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-[#F8FAFC] p-8 text-center">
+            <mat-icon class="!text-[42px] text-[#B93815]">video_library</mat-icon>
+            <p class="mt-3 text-sm font-semibold text-slate-900">
+              Video File Pending Upload
+            </p>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Add your original MP4 or hosted video URL to <span class="font-mono">VIDEO_GALLERY_ITEMS</span> in <span class="font-mono">src/app/data/fitness.data.ts</span> to enable direct playback here.
+            </p>
+            <a
+              href="https://youtube.com/@dreambigfitness-e3k"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#B93815] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9B2B0E]"
+            >
+              <mat-icon class="!text-[16px] !leading-[16px]">smart_display</mat-icon>
+              <span>Watch on Dream Big Fitness YouTube</span>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</section>

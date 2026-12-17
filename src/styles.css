@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+:root {
+  --brand-ember: #B93815;
+  --brand-ember-dark: #9B2B0E;
+  --brand-ember-soft: #FEF2EE;
+  --brand-cyan: #1C9FB2;
+  --brand-cyan-dark: #0E7484;
+  --brand-cyan-soft: #EFFAFB;
+  --canvas-bg: #FAF9F7;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F4F2EE;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --border-hairline: #E7E5E4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--canvas-bg);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--canvas-bg);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+
+/* Subtle athletic architectural dot pattern for hero & accent surfaces */
+.bg-athletic-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Aesthetic Card & Surface Micro-Interactions */
+.stat-card,
+.service-card,
+.plan-card,
+.team-card,
+.value-card,
+.facility-row,
+article.rounded-2xl {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease;
+}
+
+.service-card:hover,
+.plan-card:hover,
+.team-card:hover,
+.value-card:hover,
+article.rounded-2xl:hover {
+  transform: translateY(-4px);
+  border-color: rgba(28, 159, 178, 0.42);
+  box-shadow:
+    0 18px 34px -14px rgba(15, 23, 42, 0.11),
+    0 6px 14px -4px rgba(185, 56, 21, 0.06);
+}
+
+.facility-row:hover {
+  transform: translateY(-2px);
+  border-color: rgba(185, 56, 21, 0.36);
+  box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.11);
+}
+
+/* Icon badge pop & subtle tilt inside animated cards */
+.icon-pop,
+.service-card span.inline-flex,
+.value-card span.inline-flex,
+.facility-row span.inline-flex {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+}
+
+.service-card:hover span.inline-flex,
+.value-card:hover .icon-pop,
+.value-card:hover span.inline-flex,
+.facility-row:hover span.inline-flex {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* Accent rule animation baseline */
+.accent-rule {
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile interactive controls */
+button:not(:disabled),
+a[class*="rounded-"] {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+button:not(:disabled):active,
+a[class*="rounded-"]:active {
+  transform: scale(0.985);
+}
+
+/* Smooth fade-in, ambient glow drift & modal entrance keyframes */
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) scale(1.06);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: subtleFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 9s ease-in-out infinite;
+}
+
+.animate-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+[role="dialog"] > button:first-child {
+  animation: modalBackdropIn 220ms ease-out both;
+}
+
+[role="dialog"] > div {
+  animation: modalPanelIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+a[aria-label="Chat with Dream Big Fitness on WhatsApp"] {
+  animation: softFloat 3.6s ease-in-out infinite;
+}
+
+a[aria-label="Chat with Dream Big Fitness on WhatsApp"]:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-ambient-drift,
+  .animate-live-dot::after,
+  [role="dialog"] > button:first-child,
+  [role="dialog"] > div,
+  a[aria-label="Chat with Dream Big Fitness on WhatsApp"] {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbar for horizontal filter bars on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

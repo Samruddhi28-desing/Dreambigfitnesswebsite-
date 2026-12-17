@@ -1,0 +1,6 @@
+{
+  "name": "Dream Big Fitness — Sanaswadi",
+  "description": "Official website for Dream Big Fitness in Sanaswadi, Maharashtra. 22,000+ sq. ft. workout area, imported machines, CrossFit, Zumba, Yoga, Personal Training, and 2-Day Free Trial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

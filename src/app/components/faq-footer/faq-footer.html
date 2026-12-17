@@ -1,0 +1,269 @@
+<!-- FAQ Accordion Section -->
+<section id="faq" class="border-b border-stone-200/80 bg-[#FAF9F7] py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <p class="text-xs font-semibold tracking-wider text-[#0E7484] uppercase">
+        Common Questions
+      </p>
+      <h2 class="font-display mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        FREQUENTLY ASKED QUESTIONS
+      </h2>
+      <p class="mt-2 text-sm text-slate-600">
+        Answers based strictly on confirmed facility details. For custom requests or pending fees, contact us directly.
+      </p>
+    </div>
+
+    <div class="mt-8 space-y-3 sm:mt-10">
+      @for (faq of faqs; track faq.id) {
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <button
+            type="button"
+            (click)="toggleFaq(faq.id)"
+            [attr.aria-expanded]="openFaqId() === faq.id"
+            class="flex min-h-[52px] w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors hover:bg-slate-50 sm:px-5 sm:py-4"
+          >
+            <span class="text-sm font-semibold text-slate-900 sm:text-base">
+              {{ faq.question }}
+            </span>
+            <mat-icon class="shrink-0 text-slate-500">
+              {{ openFaqId() === faq.id ? 'expand_less' : 'expand_more' }}
+            </mat-icon>
+          </button>
+
+          @if (openFaqId() === faq.id) {
+            <div class="border-t border-slate-100 px-4 py-3.5 text-sm leading-relaxed text-slate-600 sm:px-5 sm:py-4">
+              {{ faq.answer }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Premium Light Footer -->
+<footer class="bg-white pt-12 pb-10 text-slate-600 sm:pt-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 border-b border-slate-200 pb-10 sm:grid-cols-2 sm:gap-10 sm:pb-12 lg:grid-cols-4">
+      <!-- Brand Summary -->
+      <div>
+        <a href="#home" class="flex items-center gap-2.5">
+          <img
+            [src]="business.logoPath"
+            alt="Dream Big Fitness Logo"
+            class="h-11 w-11 rounded-lg object-contain"
+            referrerpolicy="no-referrer"
+          />
+          <span class="font-display text-2xl font-extrabold tracking-tight text-slate-900">
+            DREAM BIG <span class="text-[#B93815]">FITNESS</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+          Established in 2022 by {{ business.founderOwner }}. Bringing city-standard fitness, CrossFit, Zumba, Yoga, and community wellness to Sanaswadi, Maharashtra.
+        </p>
+        <p class="mt-3 text-xs font-medium text-slate-500">
+          Domain: {{ business.proposedDomain }} · Managed by {{ business.gymManager }}
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-display text-lg font-bold text-slate-900">QUICK LINKS</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="#home" class="inline-block py-0.5 hover:text-[#B93815]">Home</a></li>
+          <li><a href="#about" class="inline-block py-0.5 hover:text-[#B93815]">About Us &amp; Vision</a></li>
+          <li><a href="#facilities" class="inline-block py-0.5 hover:text-[#B93815]">Facilities &amp; Coming Soon</a></li>
+          <li><a href="#team" class="inline-block py-0.5 hover:text-[#B93815]">Trainers &amp; Management</a></li>
+          <li><a href="#membership" class="inline-block py-0.5 hover:text-[#B93815]">Membership &amp; Offers</a></li>
+          <li><a href="#timings" class="inline-block py-0.5 hover:text-[#B93815]">Gym &amp; Batch Timings</a></li>
+          <li><a href="#gallery" class="inline-block py-0.5 hover:text-[#B93815]">Photo &amp; Video Gallery</a></li>
+        </ul>
+      </div>
+
+      <!-- Services Highlights -->
+      <div>
+        <h3 class="font-display text-lg font-bold text-slate-900">FITNESS SERVICES</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          @for (srv of topServices; track srv.id) {
+            <li>
+              <a href="#services" class="inline-block py-0.5 hover:text-[#B93815]">{{ srv.name }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Contact & Legal -->
+      <div class="min-w-0">
+        <h3 class="font-display text-lg font-bold text-slate-900">CONTACT &amp; LOCATION</h3>
+        <p class="mt-4 text-sm leading-relaxed">
+          {{ business.contact.fullAddress }}
+        </p>
+        <p class="mt-2 text-sm">
+          Phone / WhatsApp:
+          <a [href]="business.contact.phoneHref" class="font-mono-num font-semibold text-[#B93815] hover:underline">
+            {{ business.contact.phoneDisplay }}
+          </a>
+        </p>
+        <p class="mt-1.5 text-sm">
+          Official Email ID:
+          <a
+            [href]="'mailto:' + business.email.confirmedPrimaryEmail"
+            class="break-all font-medium text-[#0E7484] hover:text-[#B93815] hover:underline sm:break-normal"
+          >
+            {{ business.email.confirmedPrimaryEmail }}
+          </a>
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a
+            [href]="business.contact.googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#0E7484] hover:text-[#0E7484]"
+          >
+            <mat-icon class="!text-[15px] !leading-[15px]">directions</mat-icon>
+            <span>Google Maps</span>
+          </a>
+          <a
+            [href]="business.social.instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#B93815] hover:text-[#B93815]"
+          >
+            <span>Instagram</span>
+          </a>
+          <a
+            [href]="business.social.facebook"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#B93815] hover:text-[#B93815]"
+          >
+            <span>Facebook</span>
+          </a>
+          <a
+            [href]="business.social.youtube"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#B93815] hover:text-[#B93815]"
+          >
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <p>© 2026 Dream Big Fitness. All Rights Reserved.</p>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" (click)="openModal('privacy')" class="hover:text-slate-900 hover:underline">
+          Privacy Policy
+        </button>
+        <button type="button" (click)="openModal('terms')" class="hover:text-slate-900 hover:underline">
+          Terms &amp; Conditions
+        </button>
+        <button type="button" (click)="openModal('readiness')" class="hover:text-slate-900 hover:underline">
+          Management &amp; Backup Plan
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll-Triggered Back to Top Button (Desktop & Tablet) -->
+<button
+  type="button"
+  (click)="scrollToTop()"
+  aria-label="Scroll back to top"
+  [class]="showBackToTop()
+    ? 'pointer-events-auto fixed bottom-4 left-4 z-40 hidden h-11 translate-y-0 items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3.5 text-xs font-semibold text-slate-700 opacity-100 shadow-md backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B93815]/40 hover:text-[#B93815] sm:inline-flex'
+    : 'pointer-events-none fixed bottom-4 left-4 z-40 hidden h-11 translate-y-3 items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3.5 text-xs font-semibold text-slate-700 opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 sm:inline-flex'"
+>
+  <mat-icon class="!text-[18px] !leading-[18px]">arrow_upward</mat-icon>
+  <span>Top</span>
+</button>
+
+<!-- Floating WhatsApp Chat Button -->
+<a
+  [href]="floatingWhatsappUrl"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Dream Big Fitness on WhatsApp"
+  class="fixed right-4 bottom-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-emerald-700 px-4 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-emerald-800"
+>
+  <mat-icon class="!text-[20px] !leading-[20px]">chat</mat-icon>
+  <span class="hidden sm:inline">WhatsApp Chat</span>
+</a>
+
+<!-- Legal & Management Readiness Modals -->
+@if (currentModal; as modalType) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    (keydown.escape)="closeModal()"
+  >
+    <button
+      type="button"
+      (click)="closeModal()"
+      aria-label="Close modal backdrop"
+      class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+    ></button>
+    <div
+      class="relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8"
+    >
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <h3 class="font-display text-2xl font-extrabold text-slate-900">
+          @if (modalType === 'privacy') {
+            PRIVACY POLICY
+          } @else if (modalType === 'terms') {
+            TERMS &amp; CONDITIONS
+          } @else {
+            MANAGEMENT &amp; SITE MAINTENANCE PLAN
+          }
+        </h3>
+        <button
+          type="button"
+          (click)="closeModal()"
+          class="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+          aria-label="Close dialog"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
+        @if (modalType === 'privacy') {
+          <p>
+            Dream Big Fitness respects visitor privacy. Information entered into the customer enquiry or 2-Day Free Trial form (name, mobile number, age, gender, fitness goal, and membership interest) is sent directly to our gym desk email and/or formatted for WhatsApp solely to respond to your enquiry.
+          </p>
+          <p>
+            Your contact details are never sold or shared with unauthorized third parties.
+          </p>
+          <p>
+            Member transformation photos, feedback videos, and testimonials are published only with explicit member permission.
+          </p>
+        } @else if (modalType === 'terms') {
+          <p>
+            <strong>Membership &amp; Pricing:</strong> Membership fees, special discounts (Women, Student, Couple, Family, Group, Seasonal, Festival), and customised diet plans are subject to management confirmation and applicable offers.
+          </p>
+          <p>
+            <strong>2-Day Free Trial:</strong> Available to new visitors with prior registration during regular operating hours for two consecutive days. Proper workout attire and clean gym shoes are mandatory. Personal training and customised diet plans are excluded.
+          </p>
+          <p>
+            <strong>Facility Etiquette &amp; Safety:</strong> Members must follow posted gym rules, wipe down equipment after use, return weights to racks, and follow trainer safety instructions.
+          </p>
+        } @else {
+          <p>
+            <strong>Direct Enquiry &amp; Silent Email Notifications:</strong> Customer enquiries, 2-Day Free Trial requests, and WhatsApp CTA clicks are validated and dispatched silently in the background via Gmail SMTP to <span class="font-mono text-xs">dreambigfitness2022@gmail.com</span>, alongside instant WhatsApp opening (<span class="font-mono text-xs">+91 9130979799</span>).
+          </p>
+          <p>
+            <strong>Active Contact &amp; Pending Confirmations:</strong> Public membership prices (<span class="font-mono text-xs">showMembershipPrices: false</span>) and the active Official Email ID (<span class="font-mono text-xs">dreambigfitness2022@gmail.com</span>) are centrally configurable in <span class="font-mono text-xs">src/app/config/business.config.ts</span>.
+          </p>
+          <p>
+            <strong>Backup &amp; Maintenance Plan:</strong> Maintain version-controlled source backups via Git, verify domain DNS/SSL renewal on <span class="font-mono text-xs">dreambigfitness.in</span>, and keep your Gmail App Password configured in Vercel.
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,16 @@
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(15, 23, 42, 0.18) 45%,
+    rgba(15, 23, 42, 0.04) 100%
+  );
+}
+
+.hero-ambient-ember {
+  background: radial-gradient(circle, rgba(185, 56, 21, 0.11) 0%, rgba(185, 56, 21, 0) 70%);
+}
+
+.hero-ambient-cyan {
+  background: radial-gradient(circle, rgba(28, 159, 178, 0.12) 0%, rgba(28, 159, 178, 0) 70%);
+}

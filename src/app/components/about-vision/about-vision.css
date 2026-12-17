@@ -1,0 +1,8 @@
+.value-card {
+  transition: border-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.value-card:hover {
+  border-color: rgba(185, 56, 21, 0.35);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,103 @@
+<section id="about" class="border-b border-slate-200 bg-white py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Two-Column About Us -->
+    <div class="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-6">
+        <div class="about-photo-frame group aspect-[16/10] h-full min-h-[240px] overflow-hidden rounded-2xl border border-stone-200 bg-slate-100 shadow-xs transition-shadow duration-500 hover:shadow-md sm:aspect-[16/9] sm:min-h-[300px] lg:aspect-auto">
+          <img
+            [src]="aboutImage"
+            alt="Dream Big Fitness entrance and reception at Mayuri Residency, Sanaswadi"
+            class="about-photo-img h-full w-full object-cover will-change-transform transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-center lg:col-span-6">
+        <p class="text-xs font-semibold tracking-wider text-[#0E7484] uppercase">
+          Established 2022 · Sanaswadi, Maharashtra
+        </p>
+        <h2 class="font-display mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          ABOUT US
+        </h2>
+
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-slate-600">
+          <p>
+            Dream Big Fitness was established in 2022 with the vision of bringing professional, city-standard fitness facilities to rural and semi-urban communities at affordable prices.
+          </p>
+          <p>
+            Located in Sanaswadi, Maharashtra, Dream Big Fitness offers approximately 22,000 sq. ft. of dedicated workout space, more than 50 fitness machines, imported equipment, professional trainers and a wide range of fitness and wellness services.
+          </p>
+          <p>
+            We believe that quality fitness should be accessible to everyone, irrespective of their geographical location or financial background.
+          </p>
+          <p class="font-medium text-slate-800">
+            Our focus is on professional fitness training, affordability, personal development, women's empowerment and building a strong fitness community.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vision & Mission Bento Split -->
+    <div class="mt-16 grid gap-6 lg:grid-cols-12">
+      <!-- Vision Card -->
+      <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 lg:col-span-5">
+        <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FEF2EE] text-[#B93815]">
+          <mat-icon>visibility</mat-icon>
+        </div>
+        <h3 class="font-display mt-4 text-2xl font-bold tracking-tight text-slate-900">
+          OUR VISION
+        </h3>
+        <p class="mt-3 text-base leading-relaxed text-slate-700">
+          {{ visionText }}
+        </p>
+      </div>
+
+      <!-- Mission Card -->
+      <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 lg:col-span-7">
+        <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFFAFB] text-[#0E7484]">
+          <mat-icon>flag</mat-icon>
+        </div>
+        <h3 class="font-display mt-4 text-2xl font-bold tracking-tight text-slate-900">
+          OUR MISSION
+        </h3>
+        <ul class="mt-4 grid gap-2.5 sm:grid-cols-2">
+          @for (item of missionPoints; track item) {
+            <li class="flex items-start gap-2 text-sm leading-relaxed text-slate-700">
+              <mat-icon class="mt-0.5 shrink-0 !text-[18px] !leading-[18px] text-[#B93815]">check_circle</mat-icon>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Core Values Grid -->
+    <div class="mt-12">
+      <div class="mb-6">
+        <h3 class="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          CORE VALUES
+        </h3>
+        <p class="mt-1 text-sm text-slate-600">
+          The principles guiding our training floor, community events, and member support.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @for (val of coreValues; track val.title) {
+          <div class="value-card rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0E7484]">
+                <mat-icon>{{ val.icon }}</mat-icon>
+              </span>
+              <h4 class="font-display text-xl font-bold text-slate-900">{{ val.title }}</h4>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              {{ val.description }}
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

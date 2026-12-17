@@ -1,0 +1,108 @@
+<section id="facilities" class="border-b border-slate-200 bg-white py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex min-w-0 flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold tracking-wider text-[#0E7484] uppercase">
+          31 Verified Amenities &amp; Safety Standards
+        </p>
+        <h2 class="font-display mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          GYM FACILITIES &amp; AMENITIES
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          Every detail engineered for comfort, hygiene, safety, and consistent progress — from biometric access and personal lockers to steam bath and preventive machine maintenance.
+        </p>
+      </div>
+
+      <div class="no-scrollbar flex w-full max-w-full items-center gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-1.5 lg:w-auto" role="tablist" aria-label="Filter gym facilities">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeCategory() === cat"
+            (click)="setCategory(cat)"
+            [class]="activeCategory() === cat
+              ? 'min-h-[40px] shrink-0 whitespace-nowrap rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors'
+              : 'min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-white hover:text-slate-900'"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Real Facility Photo Strip -->
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (spot of featuredFacilityPhotos; track spot.title) {
+        <div class="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="relative aspect-[4/3] overflow-hidden bg-slate-200">
+            <img
+              [src]="spot.image"
+              [alt]="spot.alt"
+              [class]="'h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ' + spot.rotateClass"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="p-4">
+            <h3 class="font-display text-xl font-bold text-slate-900">{{ spot.title }}</h3>
+            <p class="mt-1 text-xs text-slate-600">{{ spot.subtitle }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Organised 31-Facility Grid -->
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      @for (facility of filteredFacilities(); track facility.id) {
+        <div class="facility-row flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3.5">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#B93815] shadow-xs">
+            <mat-icon class="!text-[20px] !leading-[20px]">{{ facility.icon }}</mat-icon>
+          </span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold leading-snug text-slate-900">{{ facility.name }}</p>
+            <p class="text-[11px] text-slate-500">{{ facility.category }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Dedicated COMING SOON Upcoming Facilities Section -->
+    <div id="coming-soon" class="mt-16 rounded-2xl border border-[#1C9FB2]/30 bg-[#EFFAFB] p-6 sm:p-8">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold tracking-wider text-[#0E7484] uppercase">
+            Future Expansion Roadmap · Not Currently Active
+          </p>
+          <h3 class="font-display mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            COMING SOON
+          </h3>
+        </div>
+        <p class="text-xs font-medium text-[#0E7484]">
+          Planned additions — availability will be announced by management
+        </p>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        @for (item of upcomingFacilities; track item.id) {
+          <div class="flex flex-col justify-between rounded-xl border border-[#1C9FB2]/25 bg-white p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFFAFB] text-[#0E7484]">
+                  <mat-icon>{{ item.icon }}</mat-icon>
+                </span>
+                <span class="text-xs font-bold tracking-wide text-[#B93815] uppercase">
+                  {{ item.status }}
+                </span>
+              </div>
+              <h4 class="font-display mt-4 text-xl font-bold text-slate-900">
+                {{ item.name }}
+              </h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                {{ item.description }}
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

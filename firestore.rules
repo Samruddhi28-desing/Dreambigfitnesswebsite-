@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isManagementAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll([
+          'fullName',
+          'mobileNumber',
+          'age',
+          'gender',
+          'fitnessGoal',
+          'interestedMembershipPlan',
+          'preferredWorkoutTiming',
+          'privacyConsent',
+          'submittedAt'
+        ])
+        && data.fullName is string
+        && data.fullName.size() >= 2
+        && data.fullName.size() <= 100
+        && data.mobileNumber is string
+        && data.mobileNumber.matches('^(\\+91[\\-\\s]?)?[6-9][0-9]{9}$')
+        && data.privacyConsent == true;
+    }
+
+    // Customer enquiries: write-only for public visitors, private read/update/delete only for authenticated management
+    match /enquiries/{enquiryId} {
+      allow create: if isValidEnquiry(request.resource.data);
+      allow read, update, delete: if isManagementAdmin();
+    }
+
+    // Future CMS-managed gym content collections (public read, admin write)
+    match /siteConfig/{docId} {
+      allow read: if true;
+      allow write: if isManagementAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if isAuthenticated() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

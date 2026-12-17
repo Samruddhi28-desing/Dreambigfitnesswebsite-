@@ -1,0 +1,8 @@
+.facility-row {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.facility-row:hover {
+  border-color: rgba(28, 159, 178, 0.45);
+  background-color: #ffffff;
+}

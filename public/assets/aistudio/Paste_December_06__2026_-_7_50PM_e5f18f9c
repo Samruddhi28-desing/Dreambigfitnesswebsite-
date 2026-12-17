@@ -1,0 +1,1074 @@
+
+Act as a senior UI/UX designer, full-stack website developer, and fitness-industry website specialist.
+
+Build a complete, professional, premium-quality, responsive SINGLE-PAGE WEBSITE for a fitness business named DREAM BIG FITNESS.
+
+IMPORTANT:
+Do not just give me a plan, explanation, or static design. Actually BUILD the working website in Google AI Studio Build mode.
+
+The website must look like a professionally designed fitness brand website, not a generic gym template.
+
+==================================================
+1. TECHNOLOGY AND PROJECT STRUCTURE
+==================================================
+
+Use the default technology stack supported by Google AI Studio Build.
+
+Requirements:
+- React and TypeScript if supported by the environment.
+- Separate CSS files for styling.
+- Reusable components.
+- Clean and maintainable code.
+- Responsive layout.
+- Lucide icons if supported.
+- Firebase-ready architecture.
+- Avoid putting the entire application in one component.
+- Do not use inline CSS for the entire design.
+- Use reusable data structures for staff, services, facilities, memberships and gallery items.
+
+Build the website directly in the preview environment.
+
+==================================================
+2. BUSINESS INFORMATION
+==================================================
+
+Business Name: Dream Big Fitness
+Established: 2022
+Founder & Owner: Pa. Babasaheb Darekar
+Gym Manager: Harsh Darekar
+Category: Fitness & Wellness
+Branches: 1
+Core Employees: 14
+
+Phone: +91 9130979799
+WhatsApp: +91 9130979799
+
+Primary Email:
+dreambigfitness2020@gmail.com
+
+Additional Email supplied:
+dreambigfitness2022@gmail.com
+
+IMPORTANT: These two email addresses differ. Keep the email configurable and do not publish both as the primary contact until management confirms the correct address.
+
+Address:
+3rd Floor, Mayuri Residency,
+Ramnagar, Sanaswadi,
+Maharashtra – 412208, India.
+
+Google Maps:
+https://share.google/RQl9796fPfO1KhJSL
+
+Proposed Domain:
+dreambigfitness.in
+
+==================================================
+3. BRANDING AND VISUAL DESIGN
+==================================================
+
+Design a premium LIGHT THEME website.
+
+The website must:
+- Match the colours of the original Dream Big Fitness logo.
+- Use a modern fitness brand identity.
+- Look premium, energetic, clean and professional.
+- Have excellent spacing and visual hierarchy.
+- Use attractive typography.
+- Use subtle animations and transitions.
+- Have modern cards with clean rounded corners.
+- Use high-quality original gym photography.
+- Have a consistent colour system.
+
+Use the uploaded logo to determine the main brand colours.
+
+Do not randomly change the brand identity.
+
+Avoid:
+- Excessive gradients.
+- Too many colours.
+- Overloaded sections.
+- Cartoon illustrations.
+- Generic gym template appearance.
+- Fake testimonials.
+- Fake customer transformation images.
+
+Use real photographs supplied by me. Until I upload them, create clearly identifiable image placeholders that I can replace later.
+
+==================================================
+4. HEADER AND NAVIGATION
+==================================================
+
+Create a sticky responsive header.
+
+Include:
+- Gym logo.
+- Home.
+- About Us.
+- Services.
+- Facilities.
+- Trainers.
+- Membership.
+- Events.
+- Gallery.
+- Contact.
+
+Include a highlighted JOIN NOW button.
+
+On mobile:
+- Use a clean hamburger menu.
+- Make navigation easy to use.
+- Keep the Join Now action accessible.
+
+Navigation should smoothly scroll to the relevant section.
+
+==================================================
+5. HERO SECTION
+==================================================
+
+Main heading:
+
+DREAM BIG. TRAIN HARD. TRANSFORM YOURSELF.
+
+Supporting message:
+
+Better Results. Better Choices. A Stronger You.
+
+Additional message:
+
+Your Fitness Journey Starts Here.
+
+CTA:
+
+BOOK YOUR 2-DAY FREE TRIAL TODAY!
+
+Buttons:
+1. Join Now
+2. Book Free Trial
+3. WhatsApp Now
+4. Explore Facilities
+5. Get Directions
+
+Design:
+- Large attractive hero section.
+- Original gym background photograph or video placeholder.
+- Strong typography.
+- Premium light theme.
+- Clear CTA buttons.
+- Attractive layout for desktop and mobile.
+
+Do not use unrelated stock gym photographs.
+
+==================================================
+6. GYM HIGHLIGHTS AND STATISTICS
+==================================================
+
+Create a visually attractive statistics section.
+
+Display:
+
+34,000+ Sq. Ft. Total Infrastructure
+22,000 Sq. Ft. Total Workout Area
+12,000 Sq. Ft. Main Gym Area
+10,000 Sq. Ft. Dedicated CrossFit Area
+12,000+ Sq. Ft. Parking Area
+50+ Fitness Machines
+260–350 Approximate Active Members
+14 Core Team Members
+6 Gym Trainers
+2 Zumba Instructors
+4.9/5 Google Rating
+168 Google Reviews
+Established Since 2022
+2-Day Free Trial
+
+Use attractive number counters or subtle animations.
+
+Keep all statistics editable.
+
+Google review information date: 29 November 2026.
+
+==================================================
+7. ABOUT DREAM BIG FITNESS
+==================================================
+
+Heading: ABOUT US
+
+Content:
+
+Dream Big Fitness was established in 2022 with the vision of bringing professional, city-standard fitness facilities to rural and semi-urban communities at affordable prices.
+
+Located in Sanaswadi, Maharashtra, Dream Big Fitness offers approximately 22,000 sq. ft. of dedicated workout space, more than 50 fitness machines, imported equipment, professional trainers and a wide range of fitness and wellness services.
+
+We believe that quality fitness should be accessible to everyone, irrespective of their geographical location or financial background.
+
+Our focus is on professional fitness training, affordability, personal development, women's empowerment and building a strong fitness community.
+
+Use a two-column layout:
+- Gym photograph on one side.
+- About content on the other side.
+
+==================================================
+8. VISION, MISSION AND CORE VALUES
+==================================================
+
+VISION:
+
+To bridge the gap between urban and rural fitness facilities by making professional, affordable and high-quality fitness services accessible to everyone.
+
+MISSION:
+- Provide city-standard fitness facilities at affordable prices.
+- Encourage women's participation in fitness activities.
+- Reduce financial and travelling barriers.
+- Promote physical fitness, confidence and discipline.
+- Provide professional fitness guidance and customer support.
+- Develop a strong fitness community.
+- Promote a healthy and active lifestyle.
+
+CORE VALUES:
+- Accessibility
+- Affordability
+- Professionalism
+- Women Empowerment
+- Community Development
+- Continuous Improvement
+
+Design these sections with clean cards and simple icons.
+
+==================================================
+9. FITNESS SERVICES
+==================================================
+
+Create individual service cards for:
+
+1. Strength Training
+2. Weight Training
+3. Cardio Training
+4. CrossFit Training
+5. Functional Fitness
+6. Personal Training
+7. General Fitness Training
+8. Zumba
+9. Yoga
+10. Dance
+11. Kickboxing
+12. Group & Batch Training
+13. Free General Diet Guidance
+14. Paid Customised Diet Plans
+15. BMI Analysis
+16. Body Composition Analysis (BCA)
+17. Fitness Progress Tracking
+18. Steam Bath & Relaxation
+19. Coffee Machine
+
+Each card should have:
+- Icon or original image.
+- Service name.
+- Short description.
+- Learn More or Enquire button.
+
+All services must be editable.
+
+==================================================
+10. GYM FACILITIES AND AMENITIES
+==================================================
+
+Display the following facilities in an organised grid:
+
+1. Fully Air-Conditioned Gym
+2. 50+ Fitness Machines
+3. Imported Fitness Equipment
+4. Dedicated CrossFit Area
+5. Dedicated Cardio Section
+6. Certified & Experienced Trainers
+7. Male & Female Trainers
+8. Separate Ladies & Gents Changing Rooms
+9. Personal Lockers
+10. Hot & Cold Filtered Drinking Water
+11. Free Coffee Machine
+12. Coffee & Beverage Station
+13. Dedicated Protein Section
+14. Steam Bath
+15. BMI & BCA Machine
+16. Biometric Access System
+17. CCTV Surveillance
+18. Music System
+19. Exercise Charts
+20. Full-Time Housekeeping Staff
+21. First Aid Facilities
+22. Fire Safety Arrangements
+23. Emergency Medical Assistance Arrangements
+24. Spacious Vehicle Parking
+25. Flexible Fitness Batch Timings
+26. Dedicated Shoe Rack Facility
+27. Monthly Preventive Equipment Maintenance
+28. Regular Equipment Upgrades
+29. Regular Fitness Assessments
+30. Fitness Events Every 3 Months
+31. 2-Day Free Trial
+
+Use attractive facility cards and photographs.
+
+==================================================
+11. MEMBERSHIP PLANS
+==================================================
+
+Create a premium membership pricing section.
+
+Plans:
+
+MONTHLY
+₹1,500
+
+QUARTERLY
+₹4,500
+
+HALF-YEARLY
+₹9,000
+
+YEARLY
+₹18,000
+
+PERSONAL TRAINING:
+
+Male:
+1 Month – ₹5,000
+3 Months – ₹13,500
+
+Female:
+1 Month – ₹4,000
+3 Months – ₹10,500
+
+Additional information:
+- No separate registration charges.
+- Customised Diet Plans: Contact for Pricing.
+- Membership fees are subject to applicable offers and management approval.
+- Free Trial: 2 Days.
+
+IMPORTANT PRICING REQUIREMENT:
+
+Public display of membership fees is pending management confirmation.
+
+Therefore:
+- Keep all prices editable from a central data file.
+- Add a configuration option to hide or show prices.
+- Initially display Contact for Pricing instead of publishing unconfirmed prices.
+- Do not invent discounts or additional charges.
+
+Add buttons:
+- Enquire Now
+- Join Now
+- WhatsApp for Pricing
+
+==================================================
+12. SPECIAL MEMBERSHIP OFFERS
+==================================================
+
+Create a separate attractive offers section.
+
+Include:
+- Women Membership Discount – Approximately 40–50%, subject to applicable offers.
+- Student Membership Discount.
+- Couple Membership Package.
+- Family Membership Package.
+- Group Membership Discount.
+- Seasonal Membership Offers.
+- Festival Special Offers.
+- 2-Day Free Trial for New Customers.
+
+Do not show any offer as guaranteed unless management confirms it.
+
+Use an editable offers section.
+
+==================================================
+13. MANAGEMENT AND STAFF PROFILES
+==================================================
+
+Create a professional TEAM section.
+
+Each person must have an individual profile card with a separate photograph.
+
+STAFF DETAILS:
+
+1. Pa. Babasaheb Darekar
+Designation: Founder & Owner
+
+2. Harsh Darekar
+Designation: Gym Manager
+
+3. Rohit Alkunte
+Designation: Gym Trainer
+Experience: 2+ Years
+
+4. Pradip Darekar
+Designation: Gym Trainer
+Experience: 1.5+ Years
+
+5. Sumit Wathore
+Designation: Gym Trainer
+Experience: 1.5+ Years
+
+6. Dheeraj Koli
+Designation: Gym Trainer
+Experience: 1+ Year
+
+7. Arif Sayyad
+Designation: Gym Trainer
+Experience: 6+ Months
+
+8. Ritik Mahto
+Designation: Zumba Instructor
+Experience: 4+ Years
+
+9. Divya Konde
+Designation: Zumba Instructor
+Experience: 2+ Years
+
+10. Shakar Sonawane
+Designation: Housekeeping Staff
+
+11. Arun Rathod
+Designation: Housekeeping Staff
+
+12. Radha Zalte
+Designation: Receptionist
+
+Additional roles to be added when confirmed:
+- Female Gym Trainer
+- Additional Receptionist
+- Videographer
+
+PROFILE DESIGN:
+
+Every person must have:
+- Individual portrait photograph.
+- Full name.
+- Designation.
+- Experience, where provided.
+- Qualifications, if provided.
+- Certifications, if provided.
+- Specialisation, if provided.
+- Short professional introduction, when supplied.
+
+IMPORTANT:
+Do not invent qualifications, certifications, specialisations or experience.
+
+Use editable placeholders for missing information.
+
+Do not reuse one person's photo for another person.
+
+Desktop: 3 columns.
+Tablet: 2 columns.
+Mobile: 1 column.
+
+Clicking a profile may open a detailed profile modal.
+
+==================================================
+14. GYM AND BATCH TIMINGS
+==================================================
+
+Create a dedicated timings section.
+
+REGULAR GYM:
+
+Morning: 5:00 AM – 10:00 AM
+Evening: 4:30 PM – 9:00 PM
+
+ZUMBA:
+
+Morning: 6:00 AM – 7:00 AM
+Evening: 7:00 PM – 8:00 PM
+
+YOGA:
+
+Morning: 6:00 AM – 7:00 AM
+Evening: 7:00 PM – 8:00 PM
+
+CROSSFIT:
+Available during regular gym operating hours.
+
+KICKBOXING:
+Available during regular gym operating hours.
+
+PERSONAL TRAINING:
+According to trainer availability and appointment.
+
+SUNDAY:
+Generally Closed.
+
+FESTIVAL TIMINGS:
+Festival opening and closing schedules are subject to management announcements. Provide an editable announcement area. Do not assume the gym will always be open or closed during festivals.
+
+==================================================
+15. WOMEN'S FITNESS SECTION
+==================================================
+
+Heading:
+
+STRONG WOMEN. STRONGER COMMUNITY.
+
+Content:
+
+Dream Big Fitness is committed to encouraging women's participation in fitness by providing professional guidance, affordable membership packages and a supportive workout environment.
+
+Include:
+- Dedicated Female Trainer.
+- Female Zumba Instructor.
+- Separate Ladies Changing Room.
+- Special Membership Discounts.
+- Personal Training.
+- Zumba & Yoga.
+- Group Fitness Activities.
+- Women's Day Special Programmes.
+- Personalised Fitness Guidance.
+
+Design:
+- Dedicated visual section.
+- Original photographs of women's fitness activities.
+- Clear information.
+- Enquire Now button.
+
+==================================================
+16. FITNESS EVENTS AND COMMUNITY ACTIVITIES
+==================================================
+
+Heading:
+
+MORE THAN A GYM – A FITNESS COMMUNITY.
+
+Content:
+
+Dream Big Fitness organises fitness competitions, recreational activities and community engagement programmes to motivate members and encourage an active lifestyle.
+
+Include:
+- CrossFit Competitions.
+- Weight Training Competitions.
+- Bodybuilding Competitions.
+- Strength Assessments.
+- Fitness Challenges.
+- Trekking Activities.
+- Konkan Fitness & Relaxation Trips.
+- Women's Day Celebrations.
+- Guest Speaker Sessions.
+- Motivational Events.
+- Republic Day Fitness Activities.
+- Navratri & Garba Celebrations.
+- Group Fitness Challenges.
+- Health & Fitness Awareness Programmes.
+- Special Member Engagement Activities.
+
+Highlight:
+
+FITNESS EVENTS, COMPETITIONS & RELAXATION ACTIVITIES EVERY 3 MONTHS.
+
+Create an attractive event gallery with editable event photographs and descriptions.
+
+==================================================
+17. UPCOMING FACILITIES
+==================================================
+
+Create a separate section titled:
+
+COMING SOON
+
+Include:
+- Spinning Section.
+- HYROX Training.
+- Advanced CrossFit Programmes.
+- Advanced Fitness Tracking.
+
+Show a Coming Soon or Planned label.
+
+Do not display these as currently available services.
+
+==================================================
+18. WHY CHOOSE DREAM BIG FITNESS?
+==================================================
+
+Create an attractive section with icons and short descriptions.
+
+Include:
+- City-Standard Fitness Facilities.
+- Affordable Membership Packages.
+- Spacious Workout Environment.
+- Modern Imported Fitness Equipment.
+- Certified & Experienced Trainers.
+- Personalised Fitness Guidance.
+- Dedicated Women's Fitness Support.
+- Fully Air-Conditioned Gym.
+- Free General Diet Guidance.
+- Regular Fitness Assessments.
+- Professional Equipment Maintenance.
+- Clean and Hygienic Environment.
+- Spacious Vehicle Parking.
+- Flexible Workout Timings.
+- Regular Fitness Events.
+- Supportive Fitness Community.
+- 2-Day Free Trial.
+
+==================================================
+19. CUSTOMER REVIEWS AND TESTIMONIALS
+==================================================
+
+Display:
+
+Google Rating: 4.9/5
+Total Reviews: 168
+Review Date: 29 November 2026
+
+Create a review section with:
+- Google rating display.
+- Link to Google Business Profile.
+- Genuine customer review cards.
+- Member feedback videos.
+- Member success stories.
+- Before-and-after transformation gallery.
+- Customer testimonials.
+
+IMPORTANT:
+Do not generate fake customer reviews or fake names.
+
+Use only genuine reviews supplied by the business or obtained through an authorised Google integration.
+
+If live Google Reviews integration requires API credentials, create a clear integration-ready component and retain a link to the Google Business Profile.
+
+Publish member photographs, videos and testimonials only with appropriate permission.
+
+==================================================
+20. TWO-DAY FREE TRIAL
+==================================================
+
+Create a dedicated free-trial section.
+
+Heading:
+
+EXPERIENCE DREAM BIG FITNESS FOR FREE!
+
+Supporting text:
+
+Start your fitness journey with our 2-Day Free Trial.
+
+Proposed Terms:
+1. Available for new customers only.
+2. Prior registration is mandatory.
+3. Valid for two consecutive days.
+4. Available during regular gym operating hours.
+5. Personal training and customised diet plans are excluded.
+6. Proper workout attire and clean gym shoes are mandatory.
+7. Visitors must follow gym rules and safety instructions.
+8. Subject to management approval.
+
+Show these as proposed terms pending management approval.
+
+CTA:
+BOOK YOUR FREE TRIAL
+
+==================================================
+21. CUSTOMER ENQUIRY FORM
+==================================================
+
+Create a professional working enquiry form.
+
+Fields:
+
+1. Full Name
+2. Mobile Number
+3. Age
+4. Gender
+5. Fitness Goal
+6. Interested Membership Plan
+7. Preferred Workout Timing
+8. Interested in Personal Training – Yes/No
+9. Interested in Free Trial – Yes/No
+10. Preferred Joining Date
+11. How Did You Hear About Us?
+12. Additional Message
+13. Privacy Policy Consent
+
+FITNESS GOALS:
+- Weight Loss
+- Weight Gain
+- Muscle Building
+- Strength Training
+- General Fitness
+- Improve Stamina
+- Other
+
+MEMBERSHIP OPTIONS:
+- Monthly
+- Quarterly
+- Half-Yearly
+- Yearly
+- Personal Training
+- Group Fitness
+- Free Trial
+
+PREFERRED TIMING:
+- Morning
+- Evening
+
+REFERRAL SOURCE:
+- Instagram
+- Facebook
+- YouTube
+- Google
+- Friends & Family
+- Walk-In
+- Other
+
+FORM FUNCTIONALITY:
+
+- Validate required fields.
+- Validate Indian mobile numbers.
+- Show clear validation messages.
+- Show a submission confirmation only after successful submission.
+- Prevent accidental duplicate submissions.
+- Include privacy consent.
+- Make the form mobile friendly.
+
+BACKEND:
+
+Prepare the form for Firebase Firestore integration.
+
+When Firebase is properly configured:
+- Store enquiries securely in Firestore.
+- Save submission date and time.
+- Keep customer information private.
+- Allow authorised management users to access enquiries.
+- Do not expose Firebase secrets or admin credentials.
+
+If Firebase is not configured, clearly indicate that the form is not connected to a live database. Do not pretend that information has been saved.
+
+Prepare optional email and WhatsApp notification integration. Do not claim notifications are working until their services and credentials are configured.
+
+==================================================
+22. SOCIAL MEDIA AND CONTACT
+==================================================
+
+Instagram:
+https://www.instagram.com/dreambigfitness235/
+
+Facebook:
+https://www.facebook.com/share/1FQoPjkp8W/
+
+YouTube:
+https://youtube.com/@dreambigfitness-e3k
+
+WhatsApp:
+https://wa.me/919130979799
+
+Google Maps:
+https://share.google/RQl9796fPfO1KhJSL
+
+Phone:
++91 9130979799
+
+Email:
+Use the confirmed primary email after management verifies the two supplied addresses.
+
+LinkedIn:
+Create a placeholder link field for the official company page. Do not invent a LinkedIn URL.
+
+CONTACT SECTION:
+
+Display:
+- Complete address.
+- Phone number.
+- Email.
+- WhatsApp.
+- Google Maps.
+- Social media links.
+
+Add:
+- Direct Call button.
+- WhatsApp button.
+- Get Directions button.
+- Contact Form.
+
+==================================================
+23. PHOTO AND VIDEO GALLERY
+==================================================
+
+Create an attractive gallery with categories and filters.
+
+Required categories:
+
+1. Gym Building.
+2. Gym Exterior.
+3. Gym Entrance.
+4. Reception.
+5. Gym Interior.
+6. Imported Equipment.
+7. Cardio Section.
+8. CrossFit Area.
+9. Parking.
+10. Founder & Owner.
+11. Gym Manager.
+12. Individual Trainers.
+13. Staff Group.
+14. Zumba.
+15. Yoga.
+16. Steam Bath.
+17. BMI & BCA Machine.
+18. Coffee & Protein Section.
+19. Changing Rooms.
+20. Member Transformations.
+21. Fitness Competitions.
+22. Trekking & Events.
+
+VIDEO GALLERY:
+
+- Gym Introduction Video.
+- Gym Cinematic Video.
+- Member Testimonial Videos.
+
+FUNCTIONALITY:
+- Category filtering.
+- Image lightbox.
+- Video playback.
+- Responsive gallery.
+- Optimised image loading.
+
+IMPORTANT:
+I will upload original photographs and videos.
+
+Use replaceable image and video fields.
+
+Never generate fake staff photos, gym interiors or customer transformations.
+
+==================================================
+24. WEBSITE BUTTONS AND FUNCTIONALITY
+==================================================
+
+Implement:
+
+- Join Now.
+- Book 2-Day Free Trial.
+- Floating WhatsApp Chat.
+- Direct Call.
+- Get Directions.
+- Explore Facilities.
+- Meet Our Trainers.
+- Watch Gym Tour.
+- View Membership Plans.
+- Google Reviews.
+- Photo & Video Gallery.
+- Member Transformation Gallery.
+- Social Media Links.
+- Customer Enquiry Form.
+- FAQ Section.
+- Privacy Policy.
+- Terms & Conditions.
+
+BUTTON BEHAVIOUR:
+
+WhatsApp:
+Open https://wa.me/919130979799 with an appropriate prefilled enquiry message.
+
+Call:
+Use tel:+919130979799.
+
+Directions:
+Open the supplied Google Maps link.
+
+Explore Facilities:
+Scroll to facilities section.
+
+Meet Our Trainers:
+Scroll to team section.
+
+Book Free Trial:
+Scroll to the enquiry form and select Free Trial.
+
+Join Now:
+Scroll to membership plans or enquiry form.
+
+All buttons must perform their stated actions.
+
+Do not leave buttons that look functional but do nothing.
+
+==================================================
+25. FAQ SECTION
+==================================================
+
+Create an accordion-style FAQ section.
+
+Suggested questions:
+
+1. What are the gym opening hours?
+2. Is a 2-day free trial available?
+3. Do you provide personal training?
+4. Are female trainers available?
+5. Do you provide Zumba classes?
+6. Are yoga classes available?
+7. Is parking available?
+8. Do you provide general diet guidance?
+9. Do you provide customised diet plans?
+10. What membership plans are available?
+11. Is there a separate ladies changing room?
+12. Where is Dream Big Fitness located?
+
+Use only information provided in this brief. Where details are not confirmed, use a contact-us response instead of inventing an answer.
+
+==================================================
+26. FOOTER
+==================================================
+
+Create a premium footer with:
+
+- Gym logo.
+- Short business description.
+- Quick navigation links.
+- Fitness services.
+- Contact details.
+- Social media icons.
+- Google Maps link.
+- Privacy Policy.
+- Terms & Conditions.
+
+Copyright:
+
+© 2026 Dream Big Fitness. All Rights Reserved.
+
+==================================================
+27. TECHNICAL REQUIREMENTS
+==================================================
+
+Website Type:
+Single-page landing website.
+
+Proposed Domain:
+dreambigfitness.in
+
+Language:
+English.
+
+Theme:
+Premium Light Theme.
+
+Hosting:
+Secure web hosting.
+
+SSL:
+Required.
+
+Ownership:
+Dream Big Fitness.
+
+Admin Access:
+Gym Management.
+
+Responsive Design:
+- Desktop.
+- Tablet.
+- Mobile.
+
+SEO:
+- Proper page title.
+- Meta description.
+- Open Graph tags.
+- Heading hierarchy.
+- Image alt text.
+- Local SEO for Sanaswadi, Maharashtra.
+- Gym and fitness-related keywords.
+- LocalBusiness structured data where appropriate.
+
+Integrations:
+- Google Maps.
+- Google Reviews, subject to authorised integration.
+- Google Analytics.
+- Google Search Console.
+- Meta Pixel, subject to configuration.
+
+SECURITY:
+- Secure form handling.
+- Input validation.
+- Spam protection.
+- Firebase security rules.
+- No exposed private keys.
+- No publicly accessible customer enquiry records.
+- Privacy Policy and Terms & Conditions.
+
+BACKUP:
+Provide a backup and maintenance plan for the website and enquiry data.
+
+==================================================
+28. FIREBASE AND FUTURE ADMIN READINESS
+==================================================
+
+Prepare the project for Firebase integration.
+
+Potential future management features:
+- View customer enquiries.
+- View free-trial registrations.
+- Manage membership information.
+- Edit services.
+- Edit membership plans.
+- Update offers.
+- Update staff profiles.
+- Upload gallery photographs.
+- Update events.
+- Change gym timings.
+- Manage announcements.
+
+Do not create an insecure public admin panel.
+
+If an admin panel is implemented:
+- Require authenticated management login.
+- Use role-based access.
+- Protect private customer information.
+- Restrict database operations.
+- Use Firebase Authentication and Firestore security rules.
+
+Do not assume Firebase is connected until I configure it.
+
+==================================================
+29. DESIGN QUALITY AND RESPONSIVENESS
+==================================================
+
+The final website must:
+
+- Look like a professional fitness brand website.
+- Have a premium and clean visual appearance.
+- Use the actual uploaded logo.
+- Use original gym photos.
+- Have consistent spacing and typography.
+- Have clear section headings.
+- Use attractive service cards.
+- Use individual staff profile photographs.
+- Have smooth scrolling.
+- Have subtle animations.
+- Load quickly.
+- Be fully responsive.
+- Avoid horizontal scrolling on mobile.
+- Have accessible contrast and readable text.
+- Have working navigation and CTA buttons.
+
+Use a well-designed layout instead of putting every detail into plain text.
+
+==================================================
+30. FINAL DEVELOPMENT INSTRUCTIONS
+==================================================
+
+Before finishing:
+
+1. Build every website section listed above.
+2. Check the desktop layout.
+3. Check tablet responsiveness.
+4. Check mobile responsiveness.
+5. Check every navigation link.
+6. Check every CTA button.
+7. Check the enquiry form validation.
+8. Check WhatsApp and phone links.
+9. Check Google Maps navigation.
+10. Check image placeholders and gallery.
+11. Check that individual staff profiles are separate.
+12. Check that no fake reviews or invented staff information are displayed.
+13. Check that unconfirmed prices are hidden by default.
+14. Check that upcoming facilities are marked Coming Soon.
+15. Check that Firebase-dependent functionality is clearly identified if not configured.
+
+Deliver a complete, working, professional Dream Big Fitness website.
+
+Do not stop after creating the hero section.
+
+Build the complete single-page website with all sections, functionality and responsive styling.

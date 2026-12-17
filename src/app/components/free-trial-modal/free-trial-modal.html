@@ -1,0 +1,185 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="free-trial-modal-title"
+  (keydown.escape)="close()"
+>
+  <button
+    type="button"
+    (click)="close()"
+    aria-label="Close Free Trial dialog backdrop"
+    class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+  ></button>
+
+  <div class="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:p-8">
+    <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+      <div>
+        <p class="text-xs font-semibold tracking-wider text-[#B93815] uppercase">
+          2-Day Free Trial · Instant Booking
+        </p>
+        <h2 id="free-trial-modal-title" class="font-display mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          BOOK YOUR 2-DAY FREE TRIAL
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        (click)="close()"
+        class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+        aria-label="Close Free Trial dialog"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+      Enter your details below and click Submit to share your 2-Day Free Trial request directly on WhatsApp.
+    </p>
+
+    <form [formGroup]="trialForm" (ngSubmit)="onSubmit()" class="mt-5 space-y-4" novalidate>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="trialFullName" class="block text-xs font-semibold text-slate-800">
+            Full Name *
+          </label>
+          <input
+            id="trialFullName"
+            type="text"
+            formControlName="fullName"
+            placeholder="Your full name"
+            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900"
+          />
+          @if (hasError('fullName')) {
+            <p class="mt-1 text-xs text-red-700">Please enter your full name.</p>
+          }
+        </div>
+
+        <div>
+          <label for="trialMobileNumber" class="block text-xs font-semibold text-slate-800">
+            Phone Number (with Country Code) *
+          </label>
+          <div class="mt-1.5 flex gap-2">
+            <select
+              id="trialCountryCode"
+              aria-label="Country code"
+              formControlName="countryCode"
+              class="min-h-[44px] w-[108px] shrink-0 rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-sm font-medium text-slate-900"
+            >
+              @for (item of countryCodes; track item.code) {
+                <option [value]="item.code">{{ item.label }}</option>
+              }
+            </select>
+            <input
+              id="trialMobileNumber"
+              type="tel"
+              inputmode="numeric"
+              formControlName="mobileNumber"
+              placeholder="9130979799"
+              class="min-h-[44px] min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900"
+            />
+          </div>
+          @if (hasError('mobileNumber')) {
+            <p class="mt-1 text-xs text-red-700">Enter a valid 7–15 digit phone number without the country code.</p>
+          }
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="trialVisitorEmail" class="block text-xs font-semibold text-slate-800">
+            Your Email (Optional)
+          </label>
+          <input
+            id="trialVisitorEmail"
+            type="email"
+            formControlName="visitorEmail"
+            placeholder="you@example.com"
+            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900"
+          />
+          @if (hasError('visitorEmail')) {
+            <p class="mt-1 text-xs text-red-700">Please enter a valid email address.</p>
+          }
+        </div>
+
+        <div>
+          <label for="trialPreferredTiming" class="block text-xs font-semibold text-slate-800">
+            Preferred Timing *
+          </label>
+          <select
+            id="trialPreferredTiming"
+            formControlName="preferredTiming"
+            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900"
+          >
+            @for (t of timingOptions; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="trialPreferredDate" class="block text-xs font-semibold text-slate-800">
+            Preferred Trial Start Date
+          </label>
+          <input
+            id="trialPreferredDate"
+            type="date"
+            formControlName="preferredDate"
+            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900"
+          />
+        </div>
+
+        <div>
+          <label for="trialFitnessGoal" class="block text-xs font-semibold text-slate-800">
+            Fitness Goal *
+          </label>
+          <select
+            id="trialFitnessGoal"
+            formControlName="fitnessGoal"
+            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900"
+          >
+            @for (goal of goalOptions; track goal) {
+              <option [value]="goal">{{ goal }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="trialNotes" class="block text-xs font-semibold text-slate-800">
+          Notes (Optional)
+        </label>
+        <textarea
+          id="trialNotes"
+          rows="2"
+          formControlName="notes"
+          placeholder="Any batch preference or questions..."
+          class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+        <button
+          type="submit"
+          class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 sm:w-auto"
+        >
+          <mat-icon class="!text-[18px] !leading-[18px]">chat</mat-icon>
+          <span>Submit Free Trial on WhatsApp</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
+      <span>Prior registration mandatory · Regular gym hours</span>
+      <button
+        type="button"
+        (click)="useWhatsappInstead()"
+        class="font-semibold text-emerald-700 hover:underline"
+      >
+        Prefer WhatsApp Enquiry Form →
+      </button>
+    </div>
+  </div>
+</div>
