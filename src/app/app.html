@@ -13,7 +13,7 @@
 
     <app-services-section (enquireService)="handleServiceEnquiry($event)" />
 
-    <app-facilities-section />
+    <app-facilities-section (openSectionRequest)="handleFacilityAction($event)" />
 
     <app-womens-fitness
       (enquireWomenClicked)="handlePlanEnquiry({plan: 'Monthly', personalTraining: 'No', source: 'Women\'s Fitness Enquiry'})"

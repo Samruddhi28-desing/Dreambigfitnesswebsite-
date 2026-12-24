@@ -11,7 +11,10 @@ import {
 import {animate, inView, scroll, stagger} from 'motion';
 import {AboutVisionComponent} from './components/about-vision/about-vision';
 import {EnquiryContactComponent} from './components/enquiry-contact/enquiry-contact';
-import {FacilitiesSectionComponent} from './components/facilities-section/facilities-section';
+import {
+  FacilitiesSectionComponent,
+  FacilityActionRequest,
+} from './components/facilities-section/facilities-section';
 import {FaqFooterComponent} from './components/faq-footer/faq-footer';
 import {FreeTrialModalComponent} from './components/free-trial-modal/free-trial-modal';
 import {GallerySectionComponent} from './components/gallery-section/gallery-section';
@@ -241,6 +244,34 @@ export class App {
       seq: (prev?.seq ?? 0) + 1,
     }));
     this.scrollToSection('gallery');
+  }
+
+  handleFacilityAction(action: FacilityActionRequest): void {
+    switch (action.type) {
+      case 'gallery':
+        this.galleryCategoryTrigger.update((prev) => ({
+          category: action.galleryCategory ?? 'All',
+          seq: (prev?.seq ?? 0) + 1,
+        }));
+        this.scrollToSection('gallery');
+        break;
+      case 'trial':
+        this.handleBookFreeTrial();
+        break;
+      case 'enquiry':
+        this.enquiryService.setPrefill({
+          plan: action.enquiryPlan,
+          freeTrial: action.enquiryPlan === 'Free Trial' ? 'Yes' : 'No',
+          source: action.source ?? 'Facility Enquiry',
+        });
+        this.scrollToSection('enquiry');
+        break;
+      case 'scroll':
+        if (action.targetId) {
+          this.scrollToSection(action.targetId);
+        }
+        break;
+    }
   }
 
   openPrivacyModal(): void {
