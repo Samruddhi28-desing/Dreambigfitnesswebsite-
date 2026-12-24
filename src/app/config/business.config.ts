@@ -73,7 +73,7 @@ export const BUSINESS_CONFIG = {
     instagram: 'https://www.instagram.com/dreambigfitness235/',
     facebook: 'https://www.facebook.com/share/1FQoPjkp8W/',
     youtube: 'https://youtube.com/@dreambigfitness-e3k',
-    linkedinPlaceholder: '', // Add official LinkedIn company URL when created
+    linkedinPlaceholder: 'https://www.linkedin.com/company/dream-big-fitness/',
   },
 
   /**
