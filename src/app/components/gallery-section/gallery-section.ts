@@ -16,6 +16,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GallerySectionComponent {
+  readonly section = input<'all' | 'photos' | 'videos'>('all');
   readonly externalCategoryRequest = input<{category: string; seq: number} | null>(null);
 
   readonly categories = GALLERY_CATEGORIES;

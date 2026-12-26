@@ -1,4 +1,5 @@
 <!-- Gym & Batch Timings -->
+@if (section() === 'all' || section() === 'timings') {
 <section id="timings" class="border-b border-slate-200 bg-white py-12 sm:py-16 lg:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -15,7 +16,7 @@
       </p>
     </div>
 
-    <div class="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 xl:grid-cols-4">
       @for (slot of timings; track slot.id) {
         <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5">
           <div class="flex items-center gap-3">
@@ -67,8 +68,10 @@
     </div>
   </div>
 </section>
+}
 
 <!-- Why Choose Dream Big Fitness -->
+@if (section() === 'all' || section() === 'why-choose') {
 <section id="why-choose" class="border-b border-stone-200/80 bg-[#FAF9F7] py-12 sm:py-16 lg:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div>
@@ -95,8 +98,10 @@
     </div>
   </div>
 </section>
+}
 
 <!-- Fitness Events & Community Activities -->
+@if (section() === 'all' || section() === 'events') {
 <section id="events" class="border-b border-slate-200 bg-white py-12 sm:py-16 lg:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid items-end gap-6 lg:grid-cols-12">
@@ -150,3 +155,4 @@
     </div>
   </div>
 </section>
+}

@@ -1,51 +1,19 @@
-<div class="min-h-screen bg-[#FAF9F7] text-slate-900">
-  <app-header (joinClicked)="handleJoinNow()" />
+<div class="flex min-h-screen flex-col overflow-x-clip bg-[#FAF9F7] text-slate-900">
+  <app-header (joinClicked)="nav.goToJoinNow()" />
 
-  <main>
-    <app-hero
-      (bookTrialClicked)="handleBookFreeTrial()"
-      (joinNowClicked)="handleJoinNow()"
-    />
-
-    <app-stats-strip />
-
-    <app-about-vision />
-
-    <app-services-section (enquireService)="handleServiceEnquiry($event)" />
-
-    <app-facilities-section (openSectionRequest)="handleFacilityAction($event)" />
-
-    <app-womens-fitness
-      (enquireWomenClicked)="handlePlanEnquiry({plan: 'Monthly', personalTraining: 'No', source: 'Women\'s Fitness Enquiry'})"
-    />
-
-    <app-membership-section
-      (selectPlanForEnquiry)="handlePlanEnquiry($event)"
-    />
-
-    <app-team-section />
-
-    <app-timings-events />
-
-    <app-reviews-trial
-      (bookFreeTrialClicked)="handleBookFreeTrial()"
-      (viewTransformationsClicked)="handleViewTransformations()"
-    />
-
-    <app-gallery-section [externalCategoryRequest]="galleryCategoryTrigger()" />
-
-    <app-enquiry-contact (openPrivacyPolicy)="openPrivacyModal()" />
+  <main class="flex-1">
+    <router-outlet />
   </main>
 
   <app-faq-footer
-    [externalModalRequest]="legalModalTrigger()"
-    (clearExternalModal)="clearLegalModal()"
+    [externalModalRequest]="nav.legalModalTrigger()"
+    (clearExternalModal)="nav.clearLegalModal()"
   />
 
-  @if (isFreeTrialModalOpen()) {
+  @if (nav.isFreeTrialModalOpen()) {
     <app-free-trial-modal
-      (closed)="closeFreeTrialModal()"
-      (switchToWhatsappEnquiry)="switchFreeTrialToWhatsapp()"
+      (closed)="nav.closeFreeTrial()"
+      (switchToWhatsappEnquiry)="nav.switchFreeTrialToEnquiry()"
     />
   }
 </div>

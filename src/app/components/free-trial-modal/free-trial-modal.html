@@ -64,7 +64,7 @@
               id="trialCountryCode"
               aria-label="Country code"
               formControlName="countryCode"
-              class="min-h-[44px] w-[108px] shrink-0 rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-sm font-medium text-slate-900"
+              class="min-h-[44px] w-[98px] shrink-0 rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-sm font-medium text-slate-900 sm:w-[108px]"
             >
               @for (item of countryCodes; track item.code) {
                 <option [value]="item.code">{{ item.label }}</option>

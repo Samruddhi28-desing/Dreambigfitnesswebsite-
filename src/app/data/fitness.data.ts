@@ -140,7 +140,7 @@ export const GYM_STATS: HighlightStat[] = [
   { id: 'zumba', value: '2', numericTarget: 2, label: 'Zumba Instructors', detail: 'Morning & evening batches' },
   { id: 'rating', value: '4.9/5', label: 'Google Rating', detail: 'As of 29 November 2026' },
   { id: 'reviews', value: '168', numericTarget: 168, label: 'Google Reviews', detail: 'Verified Google Business profile' },
-  { id: 'est', value: '2022', numericTarget: 2022, label: 'Established Since', detail: 'Serving Sanaswadi & nearby communities' },
+  { id: 'est', value: '2021', numericTarget: 2021, label: 'Incorporated Since', detail: 'Since 28 Dec 2021' },
   { id: 'trial', value: '2-Day', label: 'Free Trial', detail: 'Available for new visitors' },
 ];
 
@@ -474,7 +474,7 @@ export const STAFF_PROFILES: StaffMember[] = [
     id: 'babasaheb-darekar',
     name: 'Pa. Babasaheb Darekar',
     designation: 'Founder & Owner',
-    experience: 'Established Dream Big Fitness in 2022',
+    experience: 'Incorporated Dream Big Fitness on 28 December 2021',
     achievements: 'Founder of Dream Big Fitness, Sanaswadi',
     visionOrMission: 'To build a stronger, healthier and fitness-conscious community.',
     introduction:
@@ -1185,7 +1185,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 12,
     question: 'Where is Dream Big Fitness located?',
     answer:
-      'Dream Big Fitness is located at 3rd Floor, Mayuri Residency, Ramnagar, Sanaswadi, Maharashtra – 412208, India. You can use the Get Directions button anywhere on this page to open our exact Google Maps location.',
+      'Dream Big Fitness (M/S DREAMBIG FITNESS) is located at Third Floor, Mayuri Residency, Grampanchayat Road, Sanaswadi, Shirur, Pune, Maharashtra – 412208, India. You can use the Get Directions button anywhere on this site to open our exact Google Maps location.',
   },
 ];
 

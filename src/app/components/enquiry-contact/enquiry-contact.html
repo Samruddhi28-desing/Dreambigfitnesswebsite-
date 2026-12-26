@@ -14,9 +14,9 @@
             Fill in your goals and preferred timing below and click Submit Enquiry to share your details directly on WhatsApp. Fields marked * are required.
           </p>
           @if (selectedSource() !== 'Customer Enquiry Form') {
-            <p class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#B93815]/20 bg-[#FEF2EE] px-3 py-1 text-xs font-semibold text-[#B93815]">
-              <mat-icon class="!text-[15px] !leading-[15px]">bolt</mat-icon>
-              <span>Selected Interest: {{ selectedSource() }}</span>
+            <p class="mt-2 inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-lg border border-[#B93815]/20 bg-[#FEF2EE] px-3 py-1 text-xs font-semibold text-[#B93815]">
+              <mat-icon class="shrink-0 !text-[15px] !leading-[15px]">bolt</mat-icon>
+              <span class="min-w-0 break-words">Selected Interest: {{ selectedSource() }}</span>
             </p>
           }
         </div>
@@ -50,7 +50,7 @@
                   id="enquiryCountryCode"
                   aria-label="Country code"
                   formControlName="countryCode"
-                  class="min-h-[44px] w-[112px] shrink-0 rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-sm font-medium text-slate-900"
+                  class="min-h-[44px] w-[100px] shrink-0 rounded-xl border border-slate-300 bg-white px-2 py-2.5 text-sm font-medium text-slate-900 sm:w-[112px]"
                 >
                   @for (item of countryCodes; track item.code) {
                     <option [value]="item.code">{{ item.label }}</option>
@@ -309,7 +309,7 @@
                   [href]="business.contact.phoneHref"
                   class="font-mono-num mt-0.5 block font-semibold text-[#B93815] hover:underline"
                 >
-                  {{ business.contact.phoneDisplay }}
+                  {{ business.contact.phoneDisplay }} <span class="font-sans text-xs font-medium text-slate-500">(Desk / WhatsApp)</span>
                 </a>
               </div>
             </div>

@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {BUSINESS_CONFIG} from '../../config/business.config';
 import {
@@ -16,6 +16,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimingsEventsComponent {
+  readonly section = input<'all' | 'timings' | 'why-choose' | 'events'>('all');
+
   readonly timings = GYM_TIMINGS;
   readonly festivalAnnouncement = BUSINESS_CONFIG.festivalAnnouncement;
   readonly whyChooseItems = WHY_CHOOSE_ITEMS;

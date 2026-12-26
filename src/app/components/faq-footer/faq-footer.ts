@@ -11,12 +11,13 @@ import {
   signal,
 } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
+import {RouterLink} from '@angular/router';
 import {BUSINESS_CONFIG, buildWhatsAppUrl} from '../../config/business.config';
-import {FAQ_ITEMS, FITNESS_SERVICES} from '../../data/fitness.data';
+import {FITNESS_SERVICES} from '../../data/fitness.data';
 
 @Component({
   selector: 'app-faq-footer',
-  imports: [MatIconModule],
+  imports: [MatIconModule, RouterLink],
   templateUrl: './faq-footer.html',
   styleUrl: './faq-footer.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,11 +30,9 @@ export class FaqFooterComponent {
   readonly externalModalRequest = input<'privacy' | 'terms' | null>(null);
   readonly clearExternalModal = output<void>();
 
-  readonly faqs = FAQ_ITEMS;
   readonly topServices = FITNESS_SERVICES.slice(0, 8);
   readonly business = BUSINESS_CONFIG;
-  readonly openFaqId = signal<number | null>(1);
-  readonly activeInfoModal = signal<'privacy' | 'terms' | 'readiness' | null>(null);
+  readonly activeInfoModal = signal<'privacy' | 'terms' | null>(null);
   readonly showBackToTop = signal(false);
 
   readonly floatingWhatsappUrl = buildWhatsAppUrl(
@@ -69,11 +68,7 @@ export class FaqFooterComponent {
     });
   }
 
-  toggleFaq(id: number): void {
-    this.openFaqId.update((current) => (current === id ? null : id));
-  }
-
-  openModal(kind: 'privacy' | 'terms' | 'readiness'): void {
+  openModal(kind: 'privacy' | 'terms'): void {
     this.activeInfoModal.set(kind);
   }
 
@@ -82,7 +77,7 @@ export class FaqFooterComponent {
     this.clearExternalModal.emit();
   }
 
-  get currentModal(): 'privacy' | 'terms' | 'readiness' | null {
+  get currentModal(): 'privacy' | 'terms' | null {
     return this.activeInfoModal() ?? this.externalModalRequest();
   }
 }

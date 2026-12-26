@@ -1,53 +1,12 @@
-<!-- FAQ Accordion Section -->
-<section id="faq" class="border-b border-stone-200/80 bg-[#FAF9F7] py-12 sm:py-16 lg:py-20">
-  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-    <div class="text-center">
-      <p class="text-xs font-semibold tracking-wider text-[#0E7484] uppercase">
-        Common Questions
-      </p>
-      <h2 class="font-display mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-        FREQUENTLY ASKED QUESTIONS
-      </h2>
-      <p class="mt-2 text-sm text-slate-600">
-        Answers based strictly on confirmed facility details. For custom requests or pending fees, contact us directly.
-      </p>
-    </div>
-
-    <div class="mt-8 space-y-3 sm:mt-10">
-      @for (faq of faqs; track faq.id) {
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <button
-            type="button"
-            (click)="toggleFaq(faq.id)"
-            [attr.aria-expanded]="openFaqId() === faq.id"
-            class="flex min-h-[52px] w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors hover:bg-slate-50 sm:px-5 sm:py-4"
-          >
-            <span class="text-sm font-semibold text-slate-900 sm:text-base">
-              {{ faq.question }}
-            </span>
-            <mat-icon class="shrink-0 text-slate-500">
-              {{ openFaqId() === faq.id ? 'expand_less' : 'expand_more' }}
-            </mat-icon>
-          </button>
-
-          @if (openFaqId() === faq.id) {
-            <div class="border-t border-slate-100 px-4 py-3.5 text-sm leading-relaxed text-slate-600 sm:px-5 sm:py-4">
-              {{ faq.answer }}
-            </div>
-          }
-        </div>
-      }
-    </div>
-  </div>
-</section>
+<!-- Global Multi-Page Footer -->
 
 <!-- Premium Light Footer -->
-<footer class="bg-white pt-12 pb-10 text-slate-600 sm:pt-14">
+<footer class="bg-white pt-12 pb-24 text-slate-600 sm:pt-14 sm:pb-20 lg:pb-12">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid gap-8 border-b border-slate-200 pb-10 sm:grid-cols-2 sm:gap-10 sm:pb-12 lg:grid-cols-4">
       <!-- Brand Summary -->
       <div>
-        <a href="#home" class="flex items-center gap-2.5">
+        <a routerLink="/" class="flex items-center gap-2.5">
           <img
             [src]="business.logoPath"
             alt="Dream Big Fitness Logo"
@@ -59,7 +18,7 @@
           </span>
         </a>
         <p class="mt-4 text-sm leading-relaxed text-slate-600">
-          Established in 2022 by {{ business.founderOwner }}. Bringing city-standard fitness, CrossFit, Zumba, Yoga, and community wellness to Sanaswadi, Maharashtra.
+          {{ business.legalEnterpriseName }} · Since {{ business.incorporationDate }} by {{ business.founderOwner }}. Bringing city-standard fitness, CrossFit, Zumba, Yoga, and community wellness to Sanaswadi, Shirur, Pune.
         </p>
         <p class="mt-3 text-xs font-medium text-slate-500">
           Domain: {{ business.proposedDomain }} · Managed by {{ business.gymManager }}
@@ -68,15 +27,23 @@
 
       <!-- Quick Links -->
       <div>
-        <h3 class="font-display text-lg font-bold text-slate-900">QUICK LINKS</h3>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><a href="#home" class="inline-block py-0.5 hover:text-[#B93815]">Home</a></li>
-          <li><a href="#about" class="inline-block py-0.5 hover:text-[#B93815]">About Us &amp; Vision</a></li>
-          <li><a href="#facilities" class="inline-block py-0.5 hover:text-[#B93815]">Facilities &amp; Coming Soon</a></li>
-          <li><a href="#team" class="inline-block py-0.5 hover:text-[#B93815]">Trainers &amp; Management</a></li>
-          <li><a href="#membership" class="inline-block py-0.5 hover:text-[#B93815]">Membership &amp; Offers</a></li>
-          <li><a href="#timings" class="inline-block py-0.5 hover:text-[#B93815]">Gym &amp; Batch Timings</a></li>
-          <li><a href="#gallery" class="inline-block py-0.5 hover:text-[#B93815]">Photo &amp; Video Gallery</a></li>
+        <h3 class="font-display text-lg font-bold text-slate-900">PAGES &amp; QUICK LINKS</h3>
+        <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
+          <li><a routerLink="/" class="inline-block py-0.5 hover:text-[#B93815]">Home</a></li>
+          <li><a routerLink="/about" class="inline-block py-0.5 hover:text-[#B93815]">About Us</a></li>
+          <li><a routerLink="/womens-fitness" class="inline-block py-0.5 hover:text-[#B93815]">Women's Fitness</a></li>
+          <li><a routerLink="/facilities" class="inline-block py-0.5 hover:text-[#B93815]">Facilities</a></li>
+          <li><a routerLink="/trainers" class="inline-block py-0.5 hover:text-[#B93815]">Trainers</a></li>
+          <li><a routerLink="/membership" class="inline-block py-0.5 hover:text-[#B93815]">Membership</a></li>
+          <li><a routerLink="/timings" class="inline-block py-0.5 hover:text-[#B93815]">Timings</a></li>
+          <li><a routerLink="/why-choose" class="inline-block py-0.5 hover:text-[#B93815]">Why Choose Us</a></li>
+          <li><a routerLink="/events" class="inline-block py-0.5 hover:text-[#B93815]">Events</a></li>
+          <li><a routerLink="/gallery" class="inline-block py-0.5 hover:text-[#B93815]">Photos</a></li>
+          <li><a routerLink="/videos" class="inline-block py-0.5 hover:text-[#B93815]">Videos</a></li>
+          <li><a routerLink="/reviews" class="inline-block py-0.5 hover:text-[#B93815]">Reviews</a></li>
+          <li><a routerLink="/free-trial" class="inline-block py-0.5 hover:text-[#B93815]">Free Trial</a></li>
+          <li><a routerLink="/contact" class="inline-block py-0.5 hover:text-[#B93815]">Contact</a></li>
+          <li><a routerLink="/faq" class="inline-block py-0.5 hover:text-[#B93815]">FAQ</a></li>
         </ul>
       </div>
 
@@ -86,7 +53,7 @@
         <ul class="mt-4 space-y-2 text-sm">
           @for (srv of topServices; track srv.id) {
             <li>
-              <a href="#services" class="inline-block py-0.5 hover:text-[#B93815]">{{ srv.name }}</a>
+              <a routerLink="/services" class="inline-block py-0.5 hover:text-[#B93815]">{{ srv.name }}</a>
             </li>
           }
         </ul>
@@ -99,7 +66,7 @@
           {{ business.contact.fullAddress }}
         </p>
         <p class="mt-2 text-sm">
-          Phone / WhatsApp:
+          Desk / WhatsApp:
           <a [href]="business.contact.phoneHref" class="font-mono-num font-semibold text-[#B93815] hover:underline">
             {{ business.contact.phoneDisplay }}
           </a>
@@ -178,22 +145,19 @@
         <button type="button" (click)="openModal('terms')" class="hover:text-slate-900 hover:underline">
           Terms &amp; Conditions
         </button>
-        <button type="button" (click)="openModal('readiness')" class="hover:text-slate-900 hover:underline">
-          Management &amp; Backup Plan
-        </button>
       </div>
     </div>
   </div>
 </footer>
 
-<!-- Scroll-Triggered Back to Top Button (Desktop & Tablet) -->
+<!-- Scroll-Triggered Back to Top Button (All Devices) -->
 <button
   type="button"
   (click)="scrollToTop()"
   aria-label="Scroll back to top"
   [class]="showBackToTop()
-    ? 'pointer-events-auto fixed bottom-4 left-4 z-40 hidden h-11 translate-y-0 items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3.5 text-xs font-semibold text-slate-700 opacity-100 shadow-md backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B93815]/40 hover:text-[#B93815] sm:inline-flex'
-    : 'pointer-events-none fixed bottom-4 left-4 z-40 hidden h-11 translate-y-3 items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3.5 text-xs font-semibold text-slate-700 opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 sm:inline-flex'"
+    ? 'pointer-events-auto fixed bottom-4 left-3 z-40 inline-flex h-11 translate-y-0 items-center gap-1 rounded-full border border-stone-200 bg-white/95 px-3 text-xs font-semibold text-slate-700 opacity-100 shadow-md backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B93815]/40 hover:text-[#B93815] sm:left-4 sm:gap-1.5 sm:px-3.5'
+    : 'pointer-events-none fixed bottom-4 left-3 z-40 inline-flex h-11 translate-y-3 items-center gap-1 rounded-full border border-stone-200 bg-white/95 px-3 text-xs font-semibold text-slate-700 opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 sm:left-4 sm:gap-1.5 sm:px-3.5'"
 >
   <mat-icon class="!text-[18px] !leading-[18px]">arrow_upward</mat-icon>
   <span>Top</span>
@@ -205,13 +169,14 @@
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Chat with Dream Big Fitness on WhatsApp"
-  class="fixed right-4 bottom-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-emerald-700 px-4 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-emerald-800"
+  class="fixed right-3 bottom-4 z-40 inline-flex h-11 items-center gap-1.5 rounded-full bg-emerald-700 px-3.5 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-emerald-800 sm:right-4 sm:h-12 sm:gap-2 sm:px-4"
 >
-  <mat-icon class="!text-[20px] !leading-[20px]">chat</mat-icon>
+  <mat-icon class="!text-[19px] !leading-[19px] sm:!text-[20px] sm:!leading-[20px]">chat</mat-icon>
+  <span class="sm:hidden">WhatsApp</span>
   <span class="hidden sm:inline">WhatsApp Chat</span>
 </a>
 
-<!-- Legal & Management Readiness Modals -->
+<!-- Legal Modals -->
 @if (currentModal; as modalType) {
   <div
     class="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -232,10 +197,8 @@
         <h3 class="font-display text-2xl font-extrabold text-slate-900">
           @if (modalType === 'privacy') {
             PRIVACY POLICY
-          } @else if (modalType === 'terms') {
-            TERMS &amp; CONDITIONS
           } @else {
-            MANAGEMENT &amp; SITE MAINTENANCE PLAN
+            TERMS &amp; CONDITIONS
           }
         </h3>
         <button
@@ -259,7 +222,7 @@
           <p>
             Member transformation photos, feedback videos, and testimonials are published only with explicit member permission.
           </p>
-        } @else if (modalType === 'terms') {
+        } @else {
           <p>
             <strong>Membership &amp; Pricing:</strong> Membership fees, special discounts (Women, Student, Couple, Family, Group, Seasonal, Festival), and customised diet plans are subject to management confirmation and applicable offers.
           </p>
@@ -268,16 +231,6 @@
           </p>
           <p>
             <strong>Facility Etiquette &amp; Safety:</strong> Members must follow posted gym rules, wipe down equipment after use, return weights to racks, and follow trainer safety instructions.
-          </p>
-        } @else {
-          <p>
-            <strong>Direct Enquiry &amp; Silent Email Notifications:</strong> Customer enquiries, 2-Day Free Trial requests, and WhatsApp CTA clicks are validated and dispatched silently in the background via Gmail SMTP to <span class="font-mono text-xs">dreambigfitness2022@gmail.com</span>, alongside instant WhatsApp opening (<span class="font-mono text-xs">+91 9130979799</span>).
-          </p>
-          <p>
-            <strong>Active Contact &amp; Pending Confirmations:</strong> Public membership prices (<span class="font-mono text-xs">showMembershipPrices: false</span>) and the active Official Email ID (<span class="font-mono text-xs">dreambigfitness2022@gmail.com</span>) are centrally configurable in <span class="font-mono text-xs">src/app/config/business.config.ts</span>.
-          </p>
-          <p>
-            <strong>Backup &amp; Maintenance Plan:</strong> Maintain version-controlled source backups via Git, verify domain DNS/SSL renewal on <span class="font-mono text-xs">dreambigfitness.in</span>, and keep your Gmail App Password configured in Vercel.
           </p>
         }
       </div>

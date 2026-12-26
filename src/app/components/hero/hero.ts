@@ -10,12 +10,13 @@ import {
   output,
 } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
+import {RouterLink} from '@angular/router';
 import {animate, scroll, stagger} from 'motion';
 import {BUSINESS_CONFIG, buildWhatsAppUrl} from '../../config/business.config';
 
 @Component({
   selector: 'app-hero',
-  imports: [MatIconModule],
+  imports: [MatIconModule, RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

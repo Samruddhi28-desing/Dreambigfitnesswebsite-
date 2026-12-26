@@ -1,4 +1,5 @@
 <!-- Customer Reviews & Google Rating -->
+@if (section() === 'all' || section() === 'reviews') {
 <section id="reviews" class="border-b border-stone-200/80 bg-[#FAF9F7] py-12 sm:py-16 lg:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
@@ -132,7 +133,7 @@
                 </div>
                 <div class="mt-4">
                   <a
-                    href="#video-gallery"
+                    routerLink="/videos"
                     class="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#B93815] hover:text-[#B93815]"
                   >
                     <mat-icon class="!text-[16px] !leading-[16px] text-[#B93815]">play_circle</mat-icon>
@@ -159,8 +160,10 @@
     </div>
   </div>
 </section>
+}
 
 <!-- Two-Day Free Trial Section -->
+@if (section() === 'all' || section() === 'free-trial') {
 <section id="free-trial" class="border-b border-slate-200 bg-white py-12 sm:py-16 lg:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="rounded-2xl border border-[#B93815]/25 bg-[#FEF2EE] p-5 sm:p-8 lg:p-10">
@@ -211,3 +214,4 @@
     </div>
   </div>
 </section>
+}

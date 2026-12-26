@@ -39,8 +39,11 @@ export interface VerifiedGoogleReview {
 
 export const BUSINESS_CONFIG = {
   businessName: 'Dream Big Fitness',
+  legalEnterpriseName: 'M/S DREAMBIG FITNESS',
+  unitName: 'DREAMBIG FITNESS',
   tagline: 'Better Results. Better Choices. A Stronger You.',
-  establishedYear: 2022,
+  establishedYear: 2021,
+  incorporationDate: '28 December 2021',
   founderOwner: 'Pa. Babasaheb Darekar',
   gymManager: 'Harsh Darekar',
   category: 'Fitness & Wellness',
@@ -55,11 +58,12 @@ export const BUSINESS_CONFIG = {
     whatsappNumber: '919130979799',
     whatsappBaseUrl: 'https://wa.me/919130979799',
     addressLines: [
-      '3rd Floor, Mayuri Residency,',
-      'Ramnagar, Sanaswadi,',
-      'Maharashtra – 412208, India.',
+      'Third Floor, Mayuri Residency,',
+      'Grampanchayat Road, Sanaswadi,',
+      'Shirur, Pune, Maharashtra – 412208, India.',
     ],
-    fullAddress: '3rd Floor, Mayuri Residency, Ramnagar, Sanaswadi, Maharashtra – 412208, India.',
+    fullAddress:
+      'Third Floor, Mayuri Residency, Grampanchayat Road, Sanaswadi, Shirur, Pune, Maharashtra – 412208, India.',
     googleMapsUrl: 'https://share.google/RQl9796fPfO1KhJSL',
   },
 
